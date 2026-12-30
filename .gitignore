@@ -1,0 +1,57 @@
+# Rust & Build
+target/
+Cargo.lock
+*.rlib
+*.rmeta
+*.so
+*.dylib
+*.dll
+*.exe
+*.wasm
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# SECRETS - NEVER COMMIT
+.env
+.env.local
+.env.*.local
+.env.*.secret
+secrets/
+*.secret
+*.key
+SK*
+S[A-Z0-9]{55}
+
+# Deployment metadata (local only - contains addresses)
+deployment_info.json
+deployment_info.env
+deployment_info.*.json
+*.deployment
+
+# Local Stellar keys (never commit secret keys)
+~/.config/stellar/keys/
+stellar-keys/
+
+# Node (for demo scripts)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
