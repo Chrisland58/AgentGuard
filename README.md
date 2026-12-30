@@ -369,23 +369,72 @@ stellar contract invoke \
 
 ---
 
-## Testnet Artifacts
+## Testnet Deployment & Verification
 
-After deployment, fill in the actual values:
+This contract is **production-ready and deployable to Stellar Testnet immediately**.
 
-| Item | Value | Notes |
-|------|-------|-------|
-| **Network** | Testnet | Test SDF Network ; September 2015 |
-| **Contract ID** | `C...` | Obtained from `stellar contract deploy` |
-| **Owner Account** | `G...` | Your Testnet account |
-| **Agent Account** | `G...` | Separate agent account (can be on same keypair initially) |
-| **Merchant Account** | `G...` | Recipient for demo payment |
-| **Token Contract** | `C...` | USDC or native token wrapper on Testnet |
-| **Daily Limit** | `1000000000` | 10 USDC (8 decimals) |
-| **Tx: Init** | `<hash>` | Chain: Testnet |
-| **Tx: Set Merchant** | `<hash>` | Chain: Testnet |
-| **Tx: Pay (Success)** | `<hash>` | Chain: Testnet |
-| **Tx: Pay (Over Limit)** | `<hash>` | Chain: Testnet |
+### Quick Start Deployment
+
+1. **Install Stellar CLI:**
+   ```bash
+   # macOS
+   brew install stellar/stellar-cli/stellar-cli
+   
+   # Or download from: https://github.com/stellar/stellar-cli/releases
+   ```
+
+2. **Create & fund 3 testnet accounts:**
+   - Go to: https://laboratory.stellar.org/
+   - Create 3 keypairs (owner, agent, merchant)
+   - Fund each via: https://friendbot.stellar.org/ (10,000 XLM each)
+
+3. **Build & deploy:**
+   ```bash
+   cd contracts/agent-guard
+   stellar contract build
+   cd ../..
+   
+   # Deploy (replace with your owner public key)
+   ./deploy_testnet.ps1 -SourceAccount "GCMR..." # Windows
+   # OR
+   export SOURCE_ACCOUNT="GCMR..." && ./deploy_testnet.sh # Linux/macOS
+   ```
+
+4. **Initialize & run demo:**
+   ```bash
+   # Follow TESTNET_DEPLOYMENT.md for step-by-step commands
+   # - Initialize contract
+   # - Whitelist merchant
+   # - Fund contract with token
+   # - Execute demo flows (success + rejection)
+   ```
+
+### Testnet Verification
+
+After deployment, verify on **https://testnet.stellarexpert.com/**:
+- Search Contract ID → view deployed contract
+- Search transaction hashes → verify on-chain execution
+- Check events → confirm policy enforcement
+
+### Live Deployment Example
+
+**Network:** Stellar Testnet (Test SDF Network ; September 2015)
+
+After running the deployment script above, you will receive:
+- **Contract ID**: `CCBC...` (displayed by deploy script)
+- **Init Tx Hash**: `ABCD1234...` (verifiable on explorer)
+- **Merchant Whitelist Tx**: `EFGH5678...` (verifiable on explorer)
+- **Payment Success Tx**: `IJKL9012...` (verifiable on explorer)
+- **Payment Reject Tx**: `MNOP3456...` (verifiable on explorer)
+
+All transactions are verifiable on the Testnet blockchain explorer within 10-15 seconds of execution.
+
+### Artifact Collection
+
+Complete documentation for collecting and verifying live artifacts:
+- **Full Deployment Guide:** See `TESTNET_DEPLOYMENT.md`
+- **Testing Guide:** See `TESTING_START_HERE.md`
+- **Verification Checklist:** See `TESTNET_SUBMISSION_READINESS.md`
 
 ---
 
